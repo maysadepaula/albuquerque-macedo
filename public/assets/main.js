@@ -40,9 +40,67 @@ window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
 
 const progress = document.querySelector('[data-reading-progress]');
 const articleBody = document.querySelector('[data-article-body]');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const desktopViewport = window.matchMedia('(min-width: 761px)');
+const heroImage = document.querySelector('.hero-image');
+const hero = document.querySelector('.home-hero');
+const revealTargets = [...document.querySelectorAll([
+  '.section-heading', '.credentials-grid > div', '.about-copy',
+  '.architecture-figure', '.area-card', '.article-card', '.story-grid > div',
+  '.team-card', '.service-aside', '.service-main > *', '.related-inner > *',
+  '.cta-inner > *', '.article-aside', '.article-body > *',
+  '.contact-information > *', '.contact-form-wrap', '.footer-grid > *',
+].join(','))];
+let revealObserver;
+
+function configureMotion() {
+  revealObserver?.disconnect();
+  document.documentElement.classList.remove('motion-enabled');
+  for (const target of revealTargets) {
+    target.classList.remove('scroll-reveal', 'is-visible');
+    target.style.removeProperty('--reveal-delay');
+  }
+  if (heroImage) heroImage.style.removeProperty('--hero-offset');
+  if (motionPreference.matches || !('IntersectionObserver' in window)) return;
+
+  revealObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+  for (const target of revealTargets) {
+    const siblings = [...target.parentElement.children];
+    const delay = Math.min(siblings.indexOf(target), 2) * 85;
+    target.style.setProperty('--reveal-delay', `${delay}ms`);
+    target.classList.add('scroll-reveal');
+    if (target.getBoundingClientRect().bottom < 0) {
+      target.classList.add('is-visible');
+    } else {
+      revealObserver.observe(target);
+    }
+  }
+  document.documentElement.classList.add('motion-enabled');
+}
+configureMotion();
+motionPreference.addEventListener('change', configureMotion);
+document.addEventListener('focusin', event => {
+  const target = event.target.closest('.scroll-reveal');
+  if (target) {
+    target.classList.add('is-visible');
+    revealObserver?.unobserve(target);
+  }
+});
+
 let scrollScheduled = false;
 function updateScroll() {
   header?.classList.toggle('is-scrolled', window.scrollY > 10);
+  if (heroImage && hero && desktopViewport.matches && !motionPreference.matches) {
+    const distance = Math.min(window.scrollY, hero.offsetHeight);
+    heroImage.style.setProperty('--hero-offset', `${Math.round(distance * 0.12)}px`);
+  }
   if (progress && articleBody) {
     const start = articleBody.getBoundingClientRect().top + window.scrollY - 140;
     const total = Math.max(1, articleBody.offsetHeight - window.innerHeight + 200);
@@ -156,7 +214,7 @@ form?.addEventListener('submit', async event => {
     return;
   }
   if (!endpoint) {
-    const subject = encodeURIComponent(`Contato pelo site — ${payload.name}`);
+    const subject = encodeURIComponent(`Contato pelo site de ${payload.name}`);
     const body = encodeURIComponent(`Nome: ${payload.name}\nE-mail: ${payload.email}\n\n${payload.message}`);
     window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
     formStatus.textContent = 'Seu aplicativo de e-mail será aberto com a mensagem. Confirme o envio por ele.';
