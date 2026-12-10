@@ -83,6 +83,6 @@ Se apenas `site.email` estiver configurado, o formulário abre o aplicativo de e
 
 A fotografia do Palácio Itamaraty é de Eurico Zimbres, disponível no [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Itamaraty_Palace.jpg) sob [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). Foram aplicados redimensionamento, compressão e enquadramento por CSS. As adaptações da fotografia seguem a mesma licença. O crédito também aparece na página `creditos.html`.
 
-Inter e Instrument Serif são distribuídas sob a SIL Open Font License. Os respectivos arquivos de licença acompanham as fontes em `public/assets/fonts/`.
+Inter e DM Sans são distribuídas sob a SIL Open Font License. Os respectivos arquivos de licença acompanham as fontes em `public/assets/fonts/`.
 
 A fotografia do Congresso Nacional é de [Fbaraglia](https://commons.wikimedia.org/wiki/File:Congresso_Nacional_Bras%C3%ADlia.jpg), disponibilizada em domínio público. A imagem de Lisboa é de [acediscovery](https://commons.wikimedia.org/wiki/File:LisbonSkyline.jpg), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ambas foram redimensionadas e comprimidas, com enquadramento e tratamento de cor aplicados por CSS. Seus créditos também constam na página do site.

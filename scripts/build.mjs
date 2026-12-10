@@ -1,4 +1,5 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pages, renderPage } from '../src/pages.mjs';
 import { site } from '../src/content.mjs';
@@ -7,9 +8,11 @@ const output = resolve('dist');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp('public', output, { recursive: true });
+const assets = await Promise.all(['public/assets/styles.css', 'public/assets/main.js'].map(file => readFile(file)));
+const assetVersion = createHash('sha256').update(Buffer.concat(assets)).digest('hex').slice(0, 12);
 
 for (const page of pages) {
-  await writeFile(resolve(output, page.file), renderPage(page));
+  await writeFile(resolve(output, page.file), renderPage(page, assetVersion));
 }
 
 await writeFile(resolve(output, '.nojekyll'), '');

@@ -17,7 +17,8 @@ for (const file of htmlFiles) {
   for (const match of source.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const url = match[1].replaceAll('&amp;', '&');
     if (/^(https?:|mailto:|tel:|data:)/.test(url)) continue;
-    const [path, hash] = url.split('#');
+    const [pathWithQuery, hash] = url.split('#');
+    const path = pathWithQuery.split('?')[0];
     const target = path ? resolve(root, path) : resolve(root, file);
     try {
       const info = await stat(target);
