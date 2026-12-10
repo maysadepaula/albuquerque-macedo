@@ -1,0 +1,14 @@
+{
+  "name": "albuquerque-macedo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional do Albuquerque Macedo — apresentação do projeto.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
