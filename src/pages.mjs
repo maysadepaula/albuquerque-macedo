@@ -37,7 +37,7 @@ function footer() {
         <div class="footer-column"><h2>Atendimento</h2><p>${site.address ? e(site.address) : 'Atendimento remoto'}</p>${site.address ? '' : `<p class="pending future-address">${e(site.futureAddress)}<br>Espaço reservado para o novo endereço.</p>`}</div>
         <div class="footer-column footer-navigation"><h2>Navegue</h2><a href="quem-somos.html">Quem somos</a><a href="atuacao.html">Atuação</a><a href="blog.html">Blog</a><a href="contato.html">Contato</a></div>
       </div>
-      <div class="footer-bottom"><p>© ${new Date().getUTCFullYear()} Albuquerque Macedo. Todos os direitos reservados.</p><div><a href="creditos.html">Créditos das imagens</a><span>Design e desenvolvimento <span class="gim-signature">GIM DIGITAL</span></span></div></div>
+      <div class="footer-bottom"><p>© ${new Date().getUTCFullYear()} Albuquerque Macedo. Todos os direitos reservados.</p><div><a href="creditos.html">Créditos das imagens</a><span>Orgulhosamente desenvolvido por <span class="gim-signature">Gim Digital</span></span></div></div>
       ${site.preview ? '<p class="presentation-note">Versão de apresentação · identidade e conteúdos em validação.</p>' : ''}
     </div>
   </footer>`;
