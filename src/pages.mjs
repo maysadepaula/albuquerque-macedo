@@ -27,7 +27,7 @@ function header(active) {
 
 function footer() {
   const email = site.email ? `<a href="mailto:${e(site.email)}">${e(site.email)}</a>` : '<span class="pending">E-mail institucional em atualização</span>';
-  const phone = site.phone && site.phoneHref ? `<a href="tel:${e(site.phoneHref)}">${e(site.phone)}</a>` : '<span class="pending">Telefone em atualização</span>';
+  const phone = site.phone && site.phoneHref ? `<a href="tel:${e(site.phoneHref)}">${e(site.phone)}</a>` : site.whatsapp ? `<a href="https://wa.me/${e(site.whatsapp.number)}" target="_blank" rel="noopener noreferrer">WhatsApp ${e(site.whatsapp.display)}</a>` : '<span class="pending">Telefone em atualização</span>';
   const social = site.socials.length ? site.socials.map(profile => `<a href="${e(profile.url)}" rel="noopener noreferrer" target="_blank">${e(profile.label)} </a>`).join('') : '<span class="pending">Perfis oficiais em atualização</span>';
   return `<footer class="site-footer">
     <div class="container">
@@ -41,6 +41,11 @@ function footer() {
       ${site.preview ? '<p class="presentation-note">Versão de apresentação · identidade e conteúdos em validação.</p>' : ''}
     </div>
   </footer>`;
+}
+
+function floatingWhatsApp() {
+  if (!site.whatsapp) return '';
+  return `<a class="whatsapp-float" href="https://wa.me/${e(site.whatsapp.number)}" target="_blank" rel="noopener noreferrer" aria-label="Conversar com o Albuquerque Macedo pelo WhatsApp, ${e(site.whatsapp.display)}"><img src="assets/whatsapp.svg" alt="" width="25" height="25" aria-hidden="true"><span>WhatsApp</span></a>`;
 }
 
 function pageIntro({ category, title, description, back, image = false }) {
@@ -129,7 +134,7 @@ function articlePage(article) {
 
 function contact() {
   return `${pageIntro({ category: 'CONTATO', title: 'Fale com o escritório', description: 'O primeiro passo é conhecer o seu contexto. Entre em contato com o escritório.' })}
-  <section class="section contact-section"><div class="container contact-layout"><div class="contact-information">${eyebrow('FALE COM O ESCRITÓRIO')}<h2>Contato direto</h2><div class="contact-detail"><h3>E-mail</h3>${site.email ? `<a href="mailto:${e(site.email)}">${e(site.email)}</a>` : '<p>E-mail institucional em atualização</p>'}</div><div class="contact-detail"><h3>Telefone</h3>${site.phone && site.phoneHref ? `<a href="tel:${e(site.phoneHref)}">${e(site.phone)}</a>` : '<p>Telefone em atualização</p>'}</div><div class="contact-detail"><h3>Atendimento</h3><p>${e(site.address || 'Atendimento remoto')}</p>${!site.address ? `<p class="small-text">${e(site.futureAddress)}</p>` : ''}</div></div>
+  <section class="section contact-section"><div class="container contact-layout"><div class="contact-information">${eyebrow('FALE COM O ESCRITÓRIO')}<h2>Contato direto</h2><div class="contact-detail"><h3>E-mail</h3>${site.email ? `<a href="mailto:${e(site.email)}">${e(site.email)}</a>` : '<p>E-mail institucional em atualização</p>'}</div><div class="contact-detail"><h3>${site.phone ? 'Telefone' : 'WhatsApp'}</h3>${site.phone && site.phoneHref ? `<a href="tel:${e(site.phoneHref)}">${e(site.phone)}</a>` : site.whatsapp ? `<a href="https://wa.me/${e(site.whatsapp.number)}" target="_blank" rel="noopener noreferrer">${e(site.whatsapp.display)}</a>` : '<p>Telefone em atualização</p>'}</div><div class="contact-detail"><h3>Atendimento</h3><p>${e(site.address || 'Atendimento remoto')}</p>${!site.address ? `<p class="small-text">${e(site.futureAddress)}</p>` : ''}</div></div>
     <div class="contact-form-wrap"><h2>Envie uma mensagem</h2><p>Preencha os campos abaixo e apresente brevemente a sua demanda.</p>
     ${!site.formEndpoint && !site.email ? '<p class="form-note">Nesta versão de apresentação, você pode pré-visualizar a mensagem. O envio será ativado com os dados oficiais do escritório.</p>' : ''}
     <noscript><p>Ative o JavaScript para utilizar o formulário. Você também pode utilizar os canais institucionais apresentados nesta página.</p></noscript>
@@ -177,6 +182,6 @@ export function renderPage(page, assetVersion = '') {
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="assets/fonts/dm-sans-medium.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/fonts/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/styles.css?v=${assetVersion}"><script>document.documentElement.classList.add('js');</script><script src="assets/main.js?v=${assetVersion}" defer></script>
 </head>
-<body class="page-${page.active || 'other'}">${header(page.active)}<main id="conteudo" tabindex="-1">${page.body().replaceAll('<br>', '<br> ')}</main>${footer()}</body>
+<body class="page-${page.active || 'other'}">${header(page.active)}<main id="conteudo" tabindex="-1">${page.body().replaceAll('<br>', '<br> ')}</main>${footer()}${floatingWhatsApp()}</body>
 </html>`;
 }

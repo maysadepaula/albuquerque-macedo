@@ -6,6 +6,7 @@ export const site = {
   email: null,
   phone: null,
   phoneHref: null,
+  whatsapp: { number: '5561992764532', display: '(61) 99276-4532' },
   socials: [], // Exemplo: { label: 'LinkedIn', url: 'https://www.linkedin.com/company/...' }
   address: null,
   futureAddress: 'Endereço físico previsto para 2027.',

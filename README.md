@@ -57,7 +57,7 @@ As fontes são locais. O site não depende de CDN ou de carregamento remoto de i
 
 A direção visual em azul profundo e verde suave é uma proposta para apresentação. A marca tipográfica é provisória. Os retratos da equipe são representados por espaços com as iniciais, sem utilização de imagens de pessoas de terceiros.
 
-O telefone, e-mail, redes sociais e endereço podem ser preenchidos em `site`. O endereço tem espaço previsto para 2027. Os reconhecimentos ficam exclusivamente no perfil da Rebeca e devem ser preenchidos em `team[0].recognitions`, com as menções confirmadas pelo escritório.
+O telefone, e-mail, redes sociais e endereço podem ser preenchidos em `site`. O botão flutuante do WhatsApp usa o número e a apresentação definidos em `site.whatsapp`. O endereço tem espaço previsto para 2027. Os reconhecimentos ficam exclusivamente no perfil da Rebeca e devem ser preenchidos em `team[0].recognitions`, com as menções confirmadas pelo escritório.
 
 Os três artigos são prévias editoriais identificadas no site. Substitua pelos textos jurídicos aprovados, incluindo autoria e data, antes da publicação definitiva.
 
@@ -86,3 +86,5 @@ A fotografia do Palácio Itamaraty é de Eurico Zimbres, disponível no [Wikimed
 Inter e DM Sans são distribuídas sob a SIL Open Font License. Os respectivos arquivos de licença acompanham as fontes em `public/assets/fonts/`.
 
 A fotografia do Congresso Nacional é de [Fbaraglia](https://commons.wikimedia.org/wiki/File:Congresso_Nacional_Bras%C3%ADlia.jpg), disponibilizada em domínio público. A imagem de Lisboa é de [acediscovery](https://commons.wikimedia.org/wiki/File:LisbonSkyline.jpg), sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ambas foram redimensionadas e comprimidas, com enquadramento e tratamento de cor aplicados por CSS. Seus créditos também constam na página do site.
+
+O ícone do WhatsApp é da biblioteca Bootstrap Icons, distribuída sob licença MIT. A licença está em `public/assets/BootstrapIcons-LICENSE.txt`.

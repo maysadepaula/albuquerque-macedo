@@ -34,14 +34,14 @@ document.addEventListener('keydown', event => {
     last?.focus();
   }
 });
-window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
+window.matchMedia('(min-width: 901px)').addEventListener('change', event => {
   if (event.matches) setMenu(false);
 });
 
 const progress = document.querySelector('[data-reading-progress]');
 const articleBody = document.querySelector('[data-article-body]');
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const desktopViewport = window.matchMedia('(min-width: 761px)');
+const desktopViewport = window.matchMedia('(min-width: 901px)');
 const heroImage = document.querySelector('.hero-image');
 const hero = document.querySelector('.home-hero');
 const revealTargets = [...document.querySelectorAll([
